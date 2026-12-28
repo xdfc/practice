@@ -1,0 +1,3 @@
+{
+  "install": "if ! command -v javac >/dev/null 2>&1 || [ \"$(javac -version 2>&1 | awk '{print $2}' | cut -d. -f1)\" -lt 17 ]; then export DEBIAN_FRONTEND=noninteractive && if command -v sudo >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-21-jdk; else apt-get update -qq && apt-get install -y -qq openjdk-21-jdk; fi; fi && tmpdir=$(mktemp -d) && trap 'rm -rf \"$tmpdir\"' EXIT && mkdir -p \"$tmpdir/src\" \"$tmpdir/aitest\" \"$tmpdir/test\" && find src -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d \"$tmpdir/src\" && javac -encoding UTF-8 -d \"$tmpdir/aitest\" AITest/Java/*.java && javac -encoding UTF-8 -d \"$tmpdir/test\" test/*.java"
+}
